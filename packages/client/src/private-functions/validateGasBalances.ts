@@ -66,7 +66,8 @@ export const validateGasBalances = async ({
         try {
           const res = await validateCosmosGasBalance({
             chainId: tx.cosmosTx.chainId ?? "",
-            signerAddress: tx.cosmosTx.signerAddress ?? "",
+            // check fees on granter address if provided
+            signerAddress: (options.cosmosFeeGrantGranter || tx.cosmosTx.signerAddress) ?? "",
             messages: tx.cosmosTx.msgs,
             getFallbackGasAmount,
             getOfflineSigner: getCosmosSigner,

@@ -36,6 +36,14 @@ export type ExecuteRouteOptions = SignerGetters &
      * Specify actions to perform after the route is completed
      */
     postRouteHandler?: PostHandler;
+    /**
+     * Allow to specify a fee payer for Cosmos transactions
+     */
+    cosmosFeeGrantPayer?: string;
+    /**
+     * Allow to specify a granter for Cosmos transactions
+     */
+    cosmosFeeGrantGranter?: string;
   };
 
 export const executeRoute = async (options: ExecuteRouteOptions) => {

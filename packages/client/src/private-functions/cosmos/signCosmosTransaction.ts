@@ -9,6 +9,7 @@ import { signCosmosMessageDirect } from "./signCosmosMessageDirect";
 import { signCosmosMessageAmino } from "./signCosmosMessageAmino";
 import type { ExecuteRouteOptions } from "src/public-functions/executeRoute";
 import { updateRouteDetails } from "src/public-functions/subscribeToRouteStatus";
+import type { StdFee } from "@cosmjs/amino";
 
 type SignCosmosTransactionProps = {
   tx?: {
@@ -73,11 +74,17 @@ export const signCosmosTransaction = async ({
     throw new Error("executeCosmosTransaction error: failed to retrieve account from signer");
   }
 
-  const fee = gasUsed?.fee;
+  const fee = {
+    amount: gasUsed?.fee?.amount || [],
+    gas: gasUsed?.fee?.gas || "",
+    granter: options.cosmosFeeGrantGranter,
+    payer: options.cosmosFeeGrantPayer,
+  } as StdFee;
 
   if (!fee) {
     throw new Error("executeCosmosTransaction error: failed to retrieve fee from gas");
   }
+
 
   const { accountNumber, sequence } = await getAccountNumberAndSequence(
     currentUserAddress,
