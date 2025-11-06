@@ -74,12 +74,23 @@ export const signCosmosTransaction = async ({
     throw new Error("executeCosmosTransaction error: failed to retrieve account from signer");
   }
 
+  let _gas = gasUsed?.fee?.gas || "200000";
+  let _gas_multiplied = Math.floor(parseInt(_gas) * (options?.gasAmountMultiplier || 2));
+
+  console.log(`Gas used for transaction at index ${index}:`, _gas);
+  console.log(
+    `Gas after applying multiplier (${options?.gasAmountMultiplier || 2}x):`,
+    _gas_multiplied,
+  );  
+  
   const fee = {
     amount: gasUsed?.fee?.amount || [],
-    gas: gasUsed?.fee?.gas || "",
+    gas: _gas_multiplied.toString(),
     granter: options.cosmosFeeGrantGranter,
     payer: options.cosmosFeeGrantPayer,
   } as StdFee;
+
+  console.log(`Fee for transaction at index ${index}:`, fee);
 
   if (!fee) {
     throw new Error("executeCosmosTransaction error: failed to retrieve fee from gas");
